@@ -1,0 +1,100 @@
+{
+  "case": "youtube_transcript",
+  "checkpoint": 4,
+  "checks": [
+    {
+      "name": "get_transcript",
+      "signature": "lecture_id: str",
+      "args": "lecture_id",
+      "schema": "Transcript",
+      "description": "Retrieve the transcript of lecture ML01.",
+      "valid": {
+        "lecture_id": "ML01"
+      },
+      "expected": {
+        "lecture_id": "ML01",
+        "title": "Introduction to Machine Learning",
+        "language": "en",
+        "source": "synthetic_demo",
+        "segments": [
+          {
+            "start": 0,
+            "end": 15,
+            "text": "Machine learning uses data to train a model."
+          },
+          {
+            "start": 15,
+            "end": 30,
+            "text": "Training adjusts model parameters to reduce prediction error."
+          },
+          {
+            "start": 30,
+            "end": 45,
+            "text": "Validation data helps evaluate how well the model generalizes."
+          },
+          {
+            "start": 45,
+            "end": 60,
+            "text": "A test set estimates performance on previously unseen examples."
+          }
+        ]
+      },
+      "invalid": {
+        "lecture_id": "ML99"
+      }
+    },
+    {
+      "name": "analyze_transcript",
+      "signature": "lecture_id: str",
+      "args": "lecture_id",
+      "schema": "TranscriptAnalysis",
+      "description": "Calculate lecture text statistics.",
+      "valid": {
+        "lecture_id": "ML01"
+      },
+      "expected": {
+        "lecture_id": "ML01",
+        "duration_seconds": 60,
+        "segment_count": 4,
+        "word_count": 34,
+        "unique_word_count": 29,
+        "words_per_minute": 34.0,
+        "repeated_words": {
+          "model": 3,
+          "data": 2,
+          "to": 2,
+          "a": 2
+        }
+      },
+      "invalid": {
+        "lecture_id": "ML99"
+      }
+    },
+    {
+      "name": "search_transcript",
+      "signature": "lecture_id: str, keyword: str",
+      "args": "lecture_id, keyword",
+      "schema": "TranscriptSearch",
+      "description": "Find a keyword and its timestamps.",
+      "valid": {
+        "lecture_id": "ML01",
+        "keyword": "model"
+      },
+      "expected": {
+        "lecture_id": "ML01",
+        "keyword": "model",
+        "occurrence_count": 3,
+        "matching_segment_count": 3,
+        "timestamps": [
+          0,
+          15,
+          30
+        ]
+      },
+      "invalid": {
+        "lecture_id": "ML01",
+        "keyword": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "0 Start Ollama",
+            "type": "process",
+            "command": "D:\\AI\\Ollama\\ollama.exe",
+            "args": [
+                "serve"
+            ],
+            "options": {
+                "env": {
+                    "OLLAMA_MODELS": "D:\\AI\\Models",
+                    "OLLAMA_TMPDIR": "D:\\AI\\Temp",
+                    "TEMP": "D:\\AI\\Temp",
+                    "TMP": "D:\\AI\\Temp",
+                    "OLLAMA_HOST": "127.0.0.1:11434"
+                }
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "1 Prepare project",
+            "type": "process",
+            "command": "python3.12",
+            "args": [
+                "prepare.py"
+            ],
+            "windows": {
+                "command": "py",
+                "args": [
+                    "-3.12",
+                    "prepare.py"
+                ]
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "silent",
+                "echo": false
+            }
+        },
+        {
+            "label": "2 Ask my agent",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+            },
+            "args": [
+                "agent.py"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "focus": true,
+                "clear": true,
+                "echo": false
+            }
+        },
+        {
+            "label": "3 List MCP tools",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+            },
+            "args": [
+                "describe_tools.py"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "focus": true,
+                "clear": true,
+                "echo": false
+            }
+        },
+        {
+            "label": "4 Run automatic tests",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+            },
+            "args": [
+                "probe.py"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "focus": true,
+                "clear": true,
+                "echo": false
+            }
+        },
+        {
+            "label": "5 Generate scientific charts",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+            },
+            "args": [
+                "visualization.py"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "focus": true,
+                "clear": true,
+                "echo": false
+            }
+        }
+    ]
+}

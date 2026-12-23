@@ -1,0 +1,28 @@
+{
+    "lecture_id": "ML01",
+    "title": "Introduction to Machine Learning",
+    "language": "en",
+    "source": "synthetic_demo",
+    "segments": [
+        {
+            "start": 0,
+            "end": 15,
+            "text": "Machine learning uses data to train a model."
+        },
+        {
+            "start": 15,
+            "end": 30,
+            "text": "Training adjusts model parameters to reduce prediction error."
+        },
+        {
+            "start": 30,
+            "end": 45,
+            "text": "Validation data helps evaluate how well the model generalizes."
+        },
+        {
+            "start": 45,
+            "end": 60,
+            "text": "A test set estimates performance on previously unseen examples."
+        }
+    ]
+}
